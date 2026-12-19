@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kto obok? · seat neighbours on PKP Intercity trains</title>
+<meta name="description" content="Enter your PKP Intercity ticket (train, date, stations, car and seat) and see whether the seats around you are booked, and between which stations.">
+<meta name="theme-color" content="#1d3fb8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Kto obok?">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="currentColor" opacity=".16"/><rect x="9" y="12" width="13" height="24" rx="4" fill="#fff"/><rect x="26" y="12" width="13" height="24" rx="4" fill="#ffb4ba"/><rect x="9" y="12" width="4" height="24" rx="2" fill="#c9d4ff"/><rect x="26" y="12" width="4" height="24" rx="2" fill="#e0525c"/></svg>
+      <span>Kto obok?</span>
+    </a>
+    <div class="tools">
+      <button type="button" id="langBtn" class="ghost" data-i18n-aria="lang_btn" aria-label="PL: switch to Polish">PL</button>
+      <button type="button" id="setBtn" class="ghost" data-i18n-title="settings" data-i18n-aria="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1L11 21h4l.4-2.9a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap"><p class="tag" data-i18n="tagline">Will anyone sit next to you on your PKP Intercity train, and from where to where?</p></div>
+</header>
+
+<main class="wrap">
+  <section id="formCard" class="card form-card">
+    <form id="f" novalidate autocomplete="off">
+      <div class="fields">
+        <!-- aria-labelledby: the name is the label text only, not the hint or error shown inside the label -->
+        <label class="f-train"><span id="trainLbl" data-i18n="train">Train number</span>
+          <input id="train" name="train" inputmode="text" data-i18n-ph="train_ph" placeholder="e.g. IC 15112" enterkeyhint="next" aria-labelledby="trainLbl"></label>
+        <label class="f-date"><span id="dateLbl" data-i18n="date">Date of travel</span>
+          <input id="date" name="date" type="date" enterkeyhint="next" aria-labelledby="dateLbl"></label>
+        <label class="f-time"><span id="timeLbl"><span data-i18n="time">Departure time</span> <em data-i18n="time_opt">(optional)</em></span>
+          <input id="time" name="time" type="time" aria-labelledby="timeLbl" aria-describedby="timeHint" enterkeyhint="next">
+          <small class="hint" id="timeHint" data-i18n="time_hint">From your ticket. Needed only for night trains.</small></label>
+        <div class="f-from ac">
+          <label for="from" id="fromLabel" data-i18n="from">From</label>
+          <input id="from" name="from" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" data-i18n-ph="station_ph" placeholder="Start typing a station" enterkeyhint="next" spellcheck="false">
+          <ul id="fromList" class="sugg" role="listbox" aria-labelledby="fromLabel" hidden></ul>
+        </div>
+        <div class="f-to ac">
+          <label for="to" id="toLabel" data-i18n="to">To</label>
+          <input id="to" name="to" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toList" data-i18n-ph="station_ph" placeholder="Start typing a station" enterkeyhint="next" spellcheck="false">
+          <ul id="toList" class="sugg" role="listbox" aria-labelledby="toLabel" hidden></ul>
+        </div>
+        <label class="f-car"><span id="carLbl" data-i18n="car">Car</span>
+          <input id="car" name="car" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="next" aria-labelledby="carLbl"></label>
+        <label class="f-seat"><span id="seatLbl" data-i18n="seat">Seat</span>
+          <input id="seat" name="seat" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="go" aria-labelledby="seatLbl"></label>
+      </div>
+      <button class="primary" id="go" type="submit" data-i18n="check">Check my neighbours</button>
+    </form>
+  </section>
+
+  <section id="stub" class="card stub" hidden>
+    <div class="stub-main">
+      <div class="stub-train" id="stubTrain"></div>
+      <div class="stub-route" id="stubRoute"></div>
+      <div class="stub-seat" id="stubSeat"></div>
+    </div>
+    <div class="stub-actions">
+      <button type="button" id="againBtn" class="primary small" data-i18n="refresh">Check again</button>
+      <button type="button" id="editBtn" class="ghost-line small" data-i18n="edit">Change</button>
+    </div>
+  </section>
+
+  <div class="status-row">
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <button type="button" id="stopBtn" class="ghost-line small" data-i18n="cancel" hidden>Stop</button>
+  </div>
+
+  <section id="result" hidden>
+    <div id="verdict" class="verdict"></div>
+    <div id="banners"></div>
+
+    <section class="card">
+      <div class="card-head"><h2 data-i18n="details">Seat by seat</h2></div>
+      <ul id="seatList" class="seat-list"></ul>
+    </section>
+    <div id="infoBanners"></div>
+
+    <section class="card" id="mapCard">
+      <div class="card-head"><h2 data-i18n="map_title">Your car</h2><span id="carLine" class="muted"></span></div>
+      <div id="map" class="map"></div>
+      <div class="map-tools">
+        <button type="button" id="cropBtn" class="ghost-line small"></button>
+        <span class="muted small-text" id="tapHint"></span>
+      </div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+
+    <section class="card" id="tlCard" tabindex="-1">
+      <div class="card-head"><h2 data-i18n="tl_title">Along your route</h2></div>
+      <div id="timeline" class="tl-wrap" aria-hidden="true"></div>
+      <button type="button" id="detailBtn" class="ghost-line small" hidden data-i18n="load_detail">Show the station-by-station detail for the whole car</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2 id="freeTitle"></h2></div>
+      <div id="freeOpts"></div>
+    </section>
+  </section>
+
+  <section id="recentCard" class="card" hidden>
+    <div class="card-head"><h2 data-i18n="recent">Recent checks</h2><button type="button" id="clearRecent" class="link" data-i18n="clear">Clear</button></div>
+    <ul id="recent" class="recent"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-i18n="footer">Unofficial tool, not affiliated with PKP Intercity, PKP Informatyka (Bilkom) or Koleo.</p>
+    <details>
+      <summary data-i18n="source">How it works</summary>
+      <p data-i18n="how1"></p>
+      <p data-i18n="how2"></p>
+      <p data-i18n="how3"></p>
+    </details>
+  </div>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog" id="setForm">
+    <h2 data-i18n="settings">Settings</h2>
+    <label><span data-i18n="lang">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="pl">Polski</option></select></label>
+    <label class="check"><input type="checkbox" id="setMore"> <span data-i18n="more_rels">Also show the seats in front of and behind me</span></label>
+    <label class="check"><input type="checkbox" id="setAuto"> <span data-i18n="auto_detail">Always load the station-by-station detail for the whole car</span></label>
+    <label><span data-i18n="api_base">Seat-map service address</span>
+      <input id="setBase" type="url" spellcheck="false" inputmode="url"></label>
+    <p class="hint" data-i18n="api_hint">Leave it as https://bilkom.pl.</p>
+    <div class="dlg-actions">
+      <button type="button" id="setReset" class="ghost-line small" data-i18n="reset">Reset</button>
+      <span class="spacer"></span>
+      <button value="cancel" class="ghost-line small" formnovalidate data-i18n="close">Close</button>
+      <button value="save" class="primary small" data-i18n="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

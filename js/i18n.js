@@ -1,0 +1,242 @@
+// UI strings in English and Polish. Elements with data-i18n="key" get their text replaced;
+// data-i18n-ph="key" sets the placeholder, data-i18n-title="key" the title, data-i18n-aria="key" the aria-label.
+// Count-dependent strings have plural variants: key_one, key_few, key_many, key_other (Intl.PluralRules), see tn(),
+// and optionally key_both for a count of exactly 2 ("Both seats …").
+
+const S = {
+  en: {
+    doc_title: 'Kto obok? · seat neighbours on PKP Intercity trains',
+    tagline: 'Will anyone sit next to you on your PKP Intercity train, and from where to where?',
+    lang_btn: 'PL: switch to Polish',
+    train: 'Train number', train_ph: 'e.g. IC 15112', date: 'Date of travel',
+    time: 'Departure time', time_opt: '(optional)', time_hint: 'From your ticket. Needed only for night trains.',
+    from: 'From', to: 'To', station_ph: 'Start typing a station', car: 'Car', seat: 'Seat', berth: 'Berth',
+    stations_from: 'Start stations', stations_to: 'Destination stations',
+    check: 'Check my neighbours', edit: 'Change', refresh: 'Check again', cancel: 'Stop',
+    recent: 'Recent checks', clear: 'Clear', settings: 'Settings', close: 'Close', save: 'Save', reset: 'Reset',
+    lang: 'Language', api_base: 'Seat-map service address',
+    api_hint: 'Leave it as https://bilkom.pl. Change it only if you run your own proxy (see README).',
+    more_rels: 'Also show the seats in front of and behind me',
+    auto_detail: 'Always load the station-by-station detail for the whole car',
+    loading_train: 'Looking up your train…', loading_layout: 'Loading the car layout…',
+    loading_segments: 'Checking each stretch of your trip: {done} of {total}',
+    as_of: 'Seat bookings as of {time}', offline_last: 'You are offline. This is the result from {time}.',
+    refresh_failed: 'Could not refresh: the seat-map service did not answer. This is the result from {time}.',
+    result_from: 'This is the result from {time}.',
+    stopped: 'Stopped. Seat bookings as of {time}.',
+    err_train: 'Enter the train number from your ticket.',
+    err_station_from: 'Pick the start station from the list.', err_station_to: 'Pick the destination station from the list.',
+    err_same: 'Start and end stations are the same.', err_car: 'Enter your car number.', err_seat: 'Enter your seat number.',
+    err_date: 'Pick the date of travel.', err_past: 'That date has passed. Pick the date of travel.',
+    err_time: 'Enter the time as HH:MM, or leave it empty.',
+    err_no_train: 'No seat map found for train {train} on {date} between {from} and {to}. Check the train number, date and stations. Seat maps exist only for PKP Intercity trains with seat reservation, from about 30 days before departure until departure.',
+    err_network: 'Could not reach the seat-map service. Check your connection and try again. If it keeps failing, the service may have changed; see Settings.',
+    err_offline: 'You are offline. Connect to the internet and try again.',
+    err_timeout: 'The seat-map service did not answer in time. Try again.',
+    err_bad_request: 'The seat-map service rejected the request. Check the train number, date and stations.',
+    err_format: 'The seat-map service answered in an unexpected format. It may have changed.',
+    err_no_car: 'Car {car} does not run on this train for your trip. Cars with seats: {cars}.',
+    err_other_portion: 'Car {car} is in the other part of this train, which goes somewhere else. Check the car number on your ticket.',
+    err_turned_off: 'Car {car} is not in service on this train.', err_no_seats: 'Car {car} has no seat map.',
+    err_no_seat: 'There is no seat {seat} in car {car}. Seats in this car: {range}.',
+    warn_run: 'Showing the train that leaves {station} on {date} at {time}. If that is not yours, enter the departure time from your ticket.',
+    warn_departed: 'This train already left {station} on {date} at {time}.',
+    warn_arrived: 'This train already reached {station} on {date} at {time}. The result shows the last state of bookings.',
+    warn_own_free: 'Your seat {seat} shows as free. Check the car and seat number on your ticket; a ticket without a seat reservation does not hold a seat.',
+    warn_own_state: 'Your seat {seat} shows as “{state}”, not as booked. Check the car and seat number on your ticket.',
+    warn_own_part: 'Your seat {seat} is not booked on part of the trip you entered ({parts}). Check the stations on your ticket.',
+    warn_layout: 'The car drawing is not available, so neighbours are worked out from the seat numbers.',
+    warn_intl: 'This train crosses the border. Only bookings that PKP Intercity can see are shown; seats sold by foreign railways may show as free.',
+    warn_segments_one: '1 stretch could not be loaded and is shown as “?”.',
+    warn_segments_other: '{n} stretches could not be loaded and are shown as “?”.',
+    res_optional: 'Seat reservation is optional on this train. Passengers without a reservation can sit in any seat shown as free.',
+    res_mandatory: 'Seat reservation is mandatory on this train, so a free seat stays free unless someone books it later.',
+    res_change: 'Bookings change until departure. Check again shortly before you board.',
+    verdict_none: 'No neighbouring seats found.',
+    // _both: two seats (tn() picks it for a count of 2)
+    verdict_free_one: 'Your only neighbouring seat is free for your whole trip.',
+    verdict_free_both: 'Both seats around you are free for your whole trip.',
+    verdict_free_other: 'All {n} seats around you are free for your whole trip.',
+    verdict_all_one: 'Your only neighbouring seat is booked for your whole trip.',
+    verdict_all_both: 'Both seats around you are booked for your whole trip.',
+    verdict_all_other: 'All {n} seats around you are booked for your whole trip.',
+    verdict_someall_one: 'Your only neighbouring seat is booked for at least part of your trip.',
+    verdict_someall_both: 'Both seats around you are booked for at least part of your trip.',
+    verdict_someall_other: 'All {n} seats around you are booked for at least part of your trip.',
+    verdict_some_one: '{k} of the {n} seats around you is booked for at least part of your trip.',
+    verdict_some_other: '{k} of the {n} seats around you are booked for at least part of your trip.',
+    verdict_nobook_both: 'Neither seat around you is booked yet ({extras}).',
+    verdict_nobook_other: 'None of the {n} seats around you is booked yet ({extras}).',
+    verdict_one_held: 'Your only neighbouring seat is not booked yet, but it is held for special passengers and may still be sold.',
+    verdict_one_blocked: 'Your only neighbouring seat is not for sale.',
+    verdict_unknown_one: 'We could not tell whether the seat next to you is booked.',
+    verdict_unknown_other: 'We could not tell whether the {n} seats around you are booked.',
+    x_held: '{c} held for special passengers, may still be sold', x_blocked: '{c} not for sale', x_unknown: '{c} unknown',
+    warn_newcar: 'Car {car} is not in the train’s regular composition and every seat in it is free. It may be an extra car whose seats are not on sale yet, so this result may change.',
+    map_title: 'Your car', map_aria: 'Seat map of your car', whole_car: 'Show the whole car', near_me: 'Show my area',
+    tap_hint: 'Tap a seat to add it to “Along your route”.', pinned_hint: 'Seat {nr} added to “Along your route” – show it',
+    tl_title: 'Along your route', details: 'Seat by seat',
+    free_title: 'Free for your whole trip in car {car}', empty_comps: 'Empty compartments: {list}', none: 'none',
+    load_detail: 'Show the station-by-station detail for the whole car',
+    retry_segments_one: 'Try the missing stretch again', retry_segments_other: 'Try the {n} missing stretches again',
+    car_line: 'Car {car} · {kind}', you: 'You', you_short: 'YOU', your_seat: 'Your seat {nr}', seat_n: 'Seat {nr}',
+    kind_compartments: 'compartments', kind_open: 'open plan', kind_mixed: 'compartments and open plan', kind_berths: 'sleeping or couchette car',
+    pl_okno: 'window', pl_korytarz: 'aisle', pl_srodek: 'middle',
+    rel_NEXT_TO: 'next to you', rel_FACING: 'facing you', rel_DIAGONAL: 'diagonally opposite', rel_ACROSS_AISLE: 'across the aisle',
+    rel_SAME_COMPARTMENT: 'same compartment', rel_IN_FRONT: 'in front of you', rel_BEHIND: 'behind you', rel_BACK_TO_BACK: 'back to back', rel_PICKED: 'picked by you',
+    relshort_NEXT_TO: 'next', relshort_FACING: 'facing', relshort_DIAGONAL: 'diag.', relshort_ACROSS_AISLE: 'aisle',
+    relshort_SAME_COMPARTMENT: 'comp.', relshort_IN_FRONT: 'front', relshort_BEHIND: 'behind', relshort_BACK_TO_BACK: 'back', relshort_PICKED: 'picked',
+    unsure: '(guessed from seat numbers)',
+    st_free: 'free', st_taken: 'booked', st_held: 'held for special passengers', st_blocked: 'not for sale',
+    st_partial: 'booked part of the way', st_pending: 'booked on some or all of your trip', st_unknown: 'unknown', st_me: 'your seat',
+    sum_free_all: 'free for your whole trip', sum_taken_all: 'booked for your whole trip', sum_blocked_all: 'not for sale on your trip',
+    sum_held_all: 'held for special passengers for your whole trip; may still be sold',
+    sum_pending: 'booked on some or all of your trip (detail not loaded)', sum_part: '{state}: {from} → {to}',
+    hold_mp: 'kept for MPs', hold_child: 'kept for passengers with children', hold_prm: 'kept for passengers with reduced mobility',
+    hold_wheelchair: 'wheelchair space', hold_carer: 'kept for carers', hold_other: 'kept for a special quota', hold_until: 'until {t}',
+    lg_you: 'your seat', lg_nb: 'seats around you (outlined)', lg_ghost: 'place not sold on this train',
+    sign_luggage: 'bags', sign_bike: 'bike', sign_staff: 'staff',
+    footer: 'Unofficial tool, not affiliated with PKP Intercity, PKP Informatyka (Bilkom) or Koleo. Seat data comes from the public seat map on bilkom.pl and is fetched only when you check a trip. “Free” means nobody has reserved the seat.',
+    source: 'How it works',
+    how1: 'PKP Intercity has no public API for seat bookings. This page asks the same seat-map service that bilkom.pl uses for its graphical seat picker. It runs in your browser; nothing is sent anywhere else and no account is needed.',
+    how2: 'It first asks for your whole trip, which shows every seat that is free all the way. If a seat around you is booked, it then asks again for each stretch between two stops, so it can tell you where that passenger gets on or off.',
+    how3: 'Neighbours come from the official car drawing: the seat next to you, facing you, diagonally opposite, across the aisle, and everyone in your compartment. Your own seat shows as booked because you booked it.',
+    cls_1: '1st class', cls_2: '2nd class',
+  },
+  pl: {
+    doc_title: 'Kto obok? · sąsiedzi w pociągach PKP Intercity',
+    tagline: 'Czy ktoś usiądzie obok Ciebie w pociągu PKP Intercity – i na jakim odcinku?',
+    lang_btn: 'EN: przełącz na angielski',
+    train: 'Numer pociągu', train_ph: 'np. IC 15112', date: 'Data podróży',
+    time: 'Godzina odjazdu', time_opt: '(opcjonalnie)', time_hint: 'Z biletu. Potrzebna tylko w pociągach nocnych.',
+    from: 'Skąd', to: 'Dokąd', station_ph: 'Zacznij wpisywać stację', car: 'Wagon', seat: 'Miejsce', berth: 'Miejsce',
+    stations_from: 'Stacje początkowe', stations_to: 'Stacje docelowe',
+    check: 'Sprawdź sąsiadów', edit: 'Zmień', refresh: 'Sprawdź ponownie', cancel: 'Przerwij',
+    recent: 'Ostatnio sprawdzane', clear: 'Wyczyść', settings: 'Ustawienia', close: 'Zamknij', save: 'Zapisz', reset: 'Przywróć domyślny',
+    lang: 'Język', api_base: 'Adres usługi z mapą miejsc',
+    api_hint: 'Zostaw https://bilkom.pl. Zmień tylko, jeśli masz własne proxy (zob. README).',
+    more_rels: 'Pokazuj też miejsca przede mną i za mną',
+    auto_detail: 'Zawsze pobieraj szczegóły odcinków dla całego wagonu',
+    loading_train: 'Szukam pociągu…', loading_layout: 'Pobieram układ wagonu…',
+    loading_segments: 'Sprawdzam kolejne odcinki trasy: {done} z {total}',
+    as_of: 'Stan rezerwacji: {time}', offline_last: 'Brak połączenia z internetem. Stan rezerwacji: {time}.',
+    refresh_failed: 'Nie udało się odświeżyć – usługa mapy miejsc nie odpowiada. Stan rezerwacji: {time}.',
+    result_from: 'Stan rezerwacji: {time}.',
+    stopped: 'Przerwano. Stan rezerwacji: {time}.',
+    err_train: 'Wpisz numer pociągu z biletu.',
+    err_station_from: 'Wybierz z listy stację początkową.', err_station_to: 'Wybierz z listy stację docelową.',
+    err_same: 'Stacja początkowa i końcowa są takie same.', err_car: 'Wpisz numer wagonu.', err_seat: 'Wpisz numer miejsca.',
+    err_date: 'Wybierz datę podróży.', err_past: 'Ta data już minęła. Wybierz datę podróży.',
+    err_time: 'Wpisz godzinę jako GG:MM albo zostaw puste pole.',
+    err_no_train: 'Nie znaleziono mapy miejsc dla pociągu {train} w dniu {date} na odcinku {from} – {to}. Sprawdź numer pociągu, datę i stacje. Mapy miejsc są dostępne tylko dla pociągów PKP Intercity z rezerwacją miejsc, od około 30 dni przed odjazdem do odjazdu.',
+    err_network: 'Brak połączenia z usługą mapy miejsc. Sprawdź internet i spróbuj ponownie. Jeśli błąd się powtarza, usługa mogła się zmienić; zob. Ustawienia.',
+    err_offline: 'Brak połączenia z internetem. Połącz się i spróbuj ponownie.',
+    err_timeout: 'Usługa mapy miejsc nie odpowiedziała na czas. Spróbuj ponownie.',
+    err_bad_request: 'Usługa mapy miejsc odrzuciła zapytanie. Sprawdź numer pociągu, datę i stacje.',
+    err_format: 'Usługa mapy miejsc odpowiedziała w nieoczekiwanym formacie. Mogła się zmienić.',
+    err_no_car: 'Wagon {car} nie jedzie w tym pociągu na Twojej trasie. Wagony z miejscami: {cars}.',
+    err_other_portion: 'Wagon {car} należy do drugiej części tego pociągu, która jedzie gdzie indziej. Sprawdź numer wagonu na bilecie.',
+    err_turned_off: 'Wagon {car} nie kursuje w tym pociągu.', err_no_seats: 'Wagon {car} nie ma mapy miejsc.',
+    err_no_seat: 'W wagonie {car} nie ma miejsca {seat}. Miejsca w tym wagonie: {range}.',
+    warn_run: 'Pokazuję pociąg odjeżdżający ze stacji {station}: {date}, godz. {time}. Jeśli to nie Twój, wpisz godzinę odjazdu z biletu.',
+    warn_departed: 'Ten pociąg odjechał już ze stacji {station} ({date}, godz. {time}).',
+    warn_arrived: 'Ten pociąg dojechał już do stacji {station} ({date}, godz. {time}). Wynik pokazuje ostatni stan rezerwacji.',
+    warn_own_free: 'Twoje miejsce {seat} jest oznaczone jako wolne. Sprawdź numer wagonu i miejsca na bilecie; bilet bez rezerwacji nie gwarantuje miejsca.',
+    warn_own_state: 'Twoje miejsce {seat} ma stan „{state}”, a nie „zajęte”. Sprawdź numer wagonu i miejsca na bilecie.',
+    warn_own_part: 'Twoje miejsce {seat} nie jest zarezerwowane na części podanej trasy ({parts}). Sprawdź stacje na bilecie.',
+    warn_layout: 'Rysunek wagonu jest niedostępny, więc sąsiadów ustalam z numeracji miejsc.',
+    warn_intl: 'Ten pociąg przekracza granicę. Widać tylko rezerwacje dostępne dla PKP Intercity; miejsca sprzedane przez koleje zagraniczne mogą być oznaczone jako wolne.',
+    warn_segments_one: 'Nie udało się pobrać 1 odcinka trasy – jest oznaczony jako „?”.',
+    warn_segments_other: 'Nie udało się pobrać {n} odcinków trasy – są oznaczone jako „?”.',
+    res_optional: 'W tym pociągu rezerwacja miejsc jest nieobowiązkowa. Pasażerowie bez rezerwacji mogą zająć każde miejsce oznaczone jako wolne.',
+    res_mandatory: 'W tym pociągu rezerwacja miejsc jest obowiązkowa, więc wolne miejsce pozostanie wolne, chyba że ktoś je później zarezerwuje.',
+    res_change: 'Rezerwacje zmieniają się do odjazdu. Sprawdź ponownie tuż przed wejściem do pociągu.',
+    verdict_none: 'Nie znaleziono sąsiednich miejsc.',
+    verdict_free_one: 'Sąsiednie miejsce jest wolne na całej Twojej trasie.',
+    verdict_free_both: 'Oba sąsiednie miejsca są wolne na całej Twojej trasie.',
+    verdict_free_other: 'Wszystkie sąsiednie miejsca ({n}) są wolne na całej Twojej trasie.',
+    verdict_all_one: 'Sąsiednie miejsce jest zajęte na całej Twojej trasie.',
+    verdict_all_both: 'Oba sąsiednie miejsca są zajęte na całej Twojej trasie.',
+    verdict_all_other: 'Wszystkie sąsiednie miejsca ({n}) są zajęte na całej Twojej trasie.',
+    verdict_someall_one: 'Sąsiednie miejsce jest zajęte przynajmniej na części trasy.',
+    verdict_someall_both: 'Oba sąsiednie miejsca są zajęte przynajmniej na części trasy.',
+    verdict_someall_other: 'Wszystkie sąsiednie miejsca ({n}) są zajęte przynajmniej na części trasy.',
+    verdict_some_other: 'Zajęte przynajmniej na części trasy: {k} z {n} sąsiednich miejsc.',
+    verdict_nobook_both: 'Żadne z dwóch sąsiednich miejsc nie jest jeszcze zajęte ({extras}).',
+    verdict_nobook_other: 'Żadne z sąsiednich miejsc ({n}) nie jest jeszcze zajęte ({extras}).',
+    verdict_one_held: 'Sąsiednie miejsce nie jest jeszcze zajęte, ale jest w puli specjalnej dla uprawnionych i może zostać sprzedane.',
+    verdict_one_blocked: 'Sąsiednie miejsce jest wyłączone ze sprzedaży.',
+    verdict_unknown_one: 'Nie udało się ustalić, czy sąsiednie miejsce jest zajęte.',
+    verdict_unknown_other: 'Nie udało się ustalić, czy sąsiednie miejsca ({n}) są zajęte.',
+    x_held_one: '1 w puli specjalnej – może jeszcze zostać sprzedane', x_held_other: '{c} w puli specjalnej – mogą jeszcze zostać sprzedane',
+    x_blocked: 'wyłączone ze sprzedaży: {c}', x_unknown: 'bez danych: {c}',
+    warn_newcar: 'Wagonu {car} nie ma w regularnym zestawieniu pociągu, a wszystkie miejsca w nim są wolne. Może to być wagon dodatkowy, w którym sprzedaż jeszcze się nie zaczęła, więc wynik może się zmienić.',
+    map_title: 'Twój wagon', map_aria: 'Mapa miejsc w Twoim wagonie', whole_car: 'Pokaż cały wagon', near_me: 'Pokaż moją okolicę',
+    tap_hint: 'Dotknij miejsca, aby dodać je do tabeli „Na trasie”.', pinned_hint: 'Dodano miejsce {nr} do tabeli „Na trasie” – pokaż',
+    tl_title: 'Na trasie', details: 'Miejsce po miejscu',
+    free_title: 'Wolne na całej Twojej trasie w wagonie {car}', empty_comps: 'Puste przedziały: {list}', none: 'brak',
+    load_detail: 'Pokaż szczegóły odcinków dla całego wagonu',
+    retry_segments_one: 'Pobierz ponownie brakujący odcinek', retry_segments_other: 'Pobierz ponownie brakujące odcinki ({n})',
+    car_line: 'Wagon {car} · {kind}', you: 'Ty', you_short: 'TY', your_seat: 'Twoje miejsce {nr}', seat_n: 'Miejsce {nr}',
+    kind_compartments: 'przedziałowy', kind_open: 'bezprzedziałowy', kind_mixed: 'przedziały i część otwarta', kind_berths: 'sypialny lub z kuszetkami',
+    pl_okno: 'okno', pl_korytarz: 'korytarz', pl_srodek: 'środek',
+    rel_NEXT_TO: 'obok Ciebie', rel_FACING: 'naprzeciwko', rel_DIAGONAL: 'po skosie', rel_ACROSS_AISLE: 'po drugiej stronie przejścia',
+    rel_SAME_COMPARTMENT: 'ten sam przedział', rel_IN_FRONT: 'przed Tobą', rel_BEHIND: 'za Tobą', rel_BACK_TO_BACK: 'plecami do Ciebie', rel_PICKED: 'wybrane przez Ciebie',
+    relshort_NEXT_TO: 'obok', relshort_FACING: 'naprz.', relshort_DIAGONAL: 'skos', relshort_ACROSS_AISLE: 'przej.',
+    relshort_SAME_COMPARTMENT: 'przedz.', relshort_IN_FRONT: 'przed', relshort_BEHIND: 'za', relshort_BACK_TO_BACK: 'plecy', relshort_PICKED: 'wybr.',
+    unsure: '(z numeracji miejsc)',
+    st_free: 'wolne', st_taken: 'zajęte', st_held: 'pula specjalna (dla uprawnionych)', st_blocked: 'wyłączone ze sprzedaży',
+    st_partial: 'zajęte na części trasy', st_pending: 'zajęte na części lub całej trasie', st_unknown: 'brak danych', st_me: 'Twoje miejsce',
+    sum_free_all: 'wolne na całej Twojej trasie', sum_taken_all: 'zajęte na całej Twojej trasie', sum_blocked_all: 'wyłączone ze sprzedaży',
+    sum_held_all: 'pula specjalna (dla uprawnionych) na całej trasie; może zostać sprzedane',
+    sum_pending: 'zajęte na części lub całej trasie (bez szczegółów)', sum_part: '{state}: {from} → {to}',
+    hold_mp: 'pula dla posłów', hold_child: 'pula dla podróżnych z dziećmi', hold_prm: 'pula dla osób o ograniczonej mobilności',
+    hold_wheelchair: 'miejsce dla osoby na wózku', hold_carer: 'pula dla opiekunów', hold_other: 'pula specjalna', hold_until: 'do {t}',
+    lg_you: 'Twoje miejsce', lg_nb: 'miejsca obok Ciebie (z obwódką)', lg_ghost: 'miejsce niesprzedawane w tym pociągu',
+    sign_luggage: 'bagaż', sign_bike: 'rower', sign_staff: 'obsługa',
+    footer: 'Nieoficjalne narzędzie, niezwiązane z PKP Intercity, PKP Informatyka (Bilkom) ani Koleo. Dane o miejscach pochodzą z publicznej mapy miejsc na bilkom.pl i są pobierane tylko wtedy, gdy sprawdzasz podróż. „Wolne” oznacza, że nikt nie zarezerwował miejsca.',
+    source: 'Jak to działa',
+    how1: 'PKP Intercity nie udostępnia publicznego API z rezerwacjami miejsc. Ta strona wysyła zapytania do tej samej usługi mapy miejsc, z której korzysta graficzny wybór miejsca na bilkom.pl. Działa w Twojej przeglądarce; nic nie jest wysyłane gdzie indziej i nie trzeba zakładać konta.',
+    how2: 'Najpierw pyta o całą Twoją trasę, co pokazuje miejsca wolne na całej długości. Jeśli miejsce obok jest zajęte, pyta jeszcze o każdy odcinek między dwoma przystankami, żeby pokazać, gdzie ten pasażer wsiada i wysiada.',
+    how3: 'Sąsiedzi wynikają z oficjalnego rysunku wagonu: miejsce obok, naprzeciwko, po skosie, po drugiej stronie przejścia i cały Twój przedział. Twoje miejsce jest oznaczone jako zajęte – zarezerwowano je na Twoim bilecie.',
+    cls_1: 'klasa 1', cls_2: 'klasa 2',
+  },
+};
+
+const KEY = 'kto-obok.lang';
+let lang = (() => {
+  try { const v = localStorage.getItem(KEY); if (v && S[v]) return v; } catch { /* ignore */ }
+  return (typeof navigator !== 'undefined' && /^pl\b/i.test(navigator.language || '')) ? 'pl' : 'en';
+})();
+
+export const getLang = () => lang;
+export function setLang(l) {
+  if (!S[l]) return;
+  lang = l;
+  try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
+}
+export const locale = () => (lang === 'pl' ? 'pl-PL' : 'en-GB');
+
+export function t(key, vars) {
+  let s = S[lang][key] ?? S.en[key] ?? key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
+  return s;
+}
+
+const rules = {};
+/** Plural-aware t(): picks key_one / key_few / key_many / key_other by `count`, falling back to key_other, then key. */
+export function tn(key, count, vars) {
+  const pr = (rules[lang] ||= new Intl.PluralRules(locale()));
+  const cands = [...(count === 2 ? [`${key}_both`] : []), `${key}_${pr.select(count)}`, `${key}_other`, key];
+  const k = cands.find(c => c in S[lang]) || cands.find(c => c in S.en) || key;
+  return t(k, { n: count, ...vars });
+}
+
+export function applyI18n(root = document) {
+  document.documentElement.lang = lang;
+  if (root === document) document.title = t('doc_title');
+  for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of root.querySelectorAll('[data-i18n-ph]')) el.placeholder = t(el.dataset.i18nPh);
+  for (const el of root.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
+  for (const el of root.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));
+}
